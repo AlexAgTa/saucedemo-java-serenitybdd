@@ -4,6 +4,7 @@ import net.serenitybdd.junit.runners.SerenityRunner;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.thucydides.core.annotations.Managed;
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -15,10 +16,6 @@ import com.example.screenplay.tasks.Checkout;
 import com.example.screenplay.models.User;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.InputStream;
-import net.serenitybdd.screenplay.questions.Text;
-import net.serenitybdd.screenplay.questions.Visibility;
-import net.serenitybdd.screenplay.questions.Resolution;
-import net.serenitybdd.screenplay.ui.PageElement;
 import net.serenitybdd.screenplay.targets.Target;
 import org.openqa.selenium.By;
 
@@ -35,6 +32,8 @@ public class E2EFlowTest {
 
     @Before
     public void setUp(){
+        // Ensure ChromeDriver is available and compatible
+        WebDriverManager.chromedriver().setup();
         juan.can(BrowseTheWeb.with(hisBrowser));
     }
 
