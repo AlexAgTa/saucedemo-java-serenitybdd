@@ -15,6 +15,12 @@ import com.example.screenplay.tasks.Checkout;
 import com.example.screenplay.models.User;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.InputStream;
+import net.serenitybdd.screenplay.questions.Text;
+import net.serenitybdd.screenplay.questions.Visibility;
+import net.serenitybdd.screenplay.questions.Resolution;
+import net.serenitybdd.screenplay.ui.PageElement;
+import net.serenitybdd.screenplay.targets.Target;
+import org.openqa.selenium.By;
 
 import static org.junit.Assert.assertTrue;
 import com.example.screenplay.ui.Targets;
@@ -43,9 +49,19 @@ public class E2EFlowTest {
             throw new RuntimeException("Could not load fixture user.json", e);
         }
 
-        juan.attemptsTo(Login.withCredentials(user.username,user.password));
-        // add two items
-        juan.attemptsTo(AddToCart.numberOfItems(2));
+    juan.attemptsTo(Login.withCredentials(user.username,user.password));
+
+    // verify login successful: products page visible
+    Target inventoryContainer = Target.the("inventory container").located(By.id("inventory_container"));
+    assertTrue(inventoryContainer.resolveFor(juan).isVisible());
+    // add two items
+    juan.attemptsTo(AddToCart.numberOfItems(2));
+
+    // verify cart count shows 2 items (badge)
+    Target cartBadge = Target.the("cart badge").located(By.cssSelector("span.shopping_cart_badge"));
+    assertTrue(cartBadge.resolveFor(juan).isVisible());
+    String badgeText = cartBadge.resolveFor(juan).getText();
+    assertTrue("Cart badge should show 2", badgeText.equals("2"));
         // checkout
     juan.attemptsTo(Checkout.withDetails(user.firstName,user.lastName,user.postalCode));
 
