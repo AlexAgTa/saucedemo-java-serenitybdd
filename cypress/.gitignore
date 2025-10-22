@@ -1,0 +1,22 @@
+# Cypress generated files
+cypress/downloads/
+
+# Node modules
+node_modules/
+
+# IDE files
+.idea/
+.vscode/
+
+# Environment files
+.env
+.env.*
+
+# Allure (por si queda algún archivo)
+allure-results/
+allure-report/
+
+# Debug logs
+debug.log
+cypress-debug.log
+npm-debug.log
