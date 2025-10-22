@@ -1,0 +1,36 @@
+# Maven
+/target/
+/.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ
+/.idea/
+*.iml
+
+# VSCode
+/.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node
+/node_modules/
+/cypress/node_modules/
+
+# Cypress
+/cypress/videos/
+/cypress/screenshots/
+
+# Serenity
+/.serenity/
+serenity-output/
+
+# Others
+.env
+.classpath
+.project
+.settings/
